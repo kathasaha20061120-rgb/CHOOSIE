@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CHOOSIE</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#3b2f5c;--muted:#65597f;--card:#fffaf0;--lav:#cdbdf5;--butter:#ffe591;--pink:#ffc4d8;--sky:#b9d8ee;--peach:#ffd0b0;--bg1:#eee6ff;--bg2:#fff6df;--bg3:#ffe6ee;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f4eeff;--muted:#c8bde3;--card:#352c52;--bg1:#241d3d;--bg2:#2d2442;--bg3:#382640}}
+:root[data-theme=dark]{color-scheme:dark;--ink:#f4eeff;--muted:#c8bde3;--card:#352c52;--bg1:#241d3d;--bg2:#2d2442;--bg3:#382640}
+*{box-sizing:border-box;margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(150deg,var(--bg1),var(--bg2) 50%,var(--bg3));background-size:200% 200%;animation:drift 18s ease-in-out infinite alternate;min-height:100vh;overflow-x:hidden}
+h1,h2,button,.brand{font-family:Fredoka,Nunito,system-ui,sans-serif}
+.wrap{position:relative;max-width:960px;margin:auto;padding:18px 18px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}.brand{font-size:1.5rem;font-weight:600;letter-spacing:.04em}
+main{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center;margin-top:24px}
+@media(max-width:720px){main{grid-template-columns:1fr;gap:8px}}
+.hero{text-align:center}h1{font-size:clamp(2.6rem,7vw,4rem);line-height:1.05}.sub{color:var(--muted);font-size:1.1rem;margin-top:6px}
+.bubble{display:inline-block;margin:20px 0 6px;padding:10px 18px;background:var(--card);border-radius:22px 22px 22px 6px;box-shadow:0 6px 18px #6a4fb026;font-weight:700;min-height:44px}
+.panel{background:var(--card);border-radius:32px;padding:22px;box-shadow:0 18px 44px #6a4fb02e;min-width:0}
+.row{display:flex;gap:8px;margin-bottom:10px;animation:pop .25s}
+input{flex:1;min-width:0;font:700 1rem Nunito,system-ui,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--lav);border-radius:16px;padding:12px 14px}
+input[aria-invalid=true]{border-color:#d9477a;border-style:dashed}
+button{font-size:1rem;font-weight:600;border:0;border-radius:18px;padding:10px 16px;cursor:pointer;color:#3b2f5c;background:var(--lav);box-shadow:0 4px 0 #3b2f5c33;transition:transform .15s}
+button:hover:not(:disabled){transform:translateY(-2px) rotate(-.6deg)}button:active:not(:disabled){transform:translateY(3px);box-shadow:none}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #7a55d9;outline-offset:3px}
+.x{background:var(--pink);width:46px;padding:0;font-size:1.4rem}.add{background:var(--sky);width:100%;margin:2px 0 16px}
+.go{background:var(--butter);width:100%;font-size:1.3rem;padding:17px}
+.err{color:var(--ink);font-weight:700;margin-bottom:10px}
+.stage{text-align:center;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}
+.slot{width:100%;padding:28px 16px;border-radius:24px;background:var(--sky);color:#3b2f5c;font:600 clamp(1.6rem,6vw,2.4rem) Fredoka,sans-serif;overflow-wrap:anywhere}
+.win{background:linear-gradient(135deg,var(--butter),var(--peach),var(--pink));animation:reveal .6s cubic-bezier(.2,1.6,.4,1)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.count{text-align:center;margin-top:22px;color:var(--muted);font-weight:700}
+.deco{position:fixed;pointer-events:none;font-size:1.6rem;color:#a98fe8;opacity:.55;animation:float 7s ease-in-out infinite alternate}
+.conf{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;pointer-events:none;animation:fall 2.6s ease-in forwards}
+svg{width:min(250px,62vw);height:auto;overflow:visible}
+svg *{transform-box:fill-box;transform-origin:center}
+.bot{animation:breathe 3s ease-in-out infinite}.eye{animation:blink 4s infinite}.pupil,.head{transition:transform .3s}.ant{transform-origin:bottom}
+.listening .pupil{transform:translate(6px,3px)}.listening .head{transform:rotate(4deg)}
+.thinking .pupil{animation:look 1s linear infinite}.thinking .ant{animation:wob .35s infinite alternate}
+.confused .head{transform:rotate(-14deg)}
+.excited .bot,.celebrating .bot{animation:hop .55s ease-in-out infinite alternate}
+.sleepy .eye{animation:none;transform:scaleY(.15)}
+.spark{animation:twinkle .7s infinite alternate}
+@keyframes drift{to{background-position:100% 100%}}@keyframes pop{from{opacity:0;transform:scale(.9)}}
+@keyframes reveal{from{opacity:0;transform:scale(.4) rotate(-6deg)}}@keyframes float{to{transform:translateY(-28px) rotate(25deg)}}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}@keyframes breathe{50%{transform:translateY(-5px)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes look{25%{transform:translate(-7px,-5px)}50%{transform:translate(7px,-5px)}75%{transform:translate(7px,4px)}}
+@keyframes wob{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}@keyframes hop{to{transform:translateY(-22px)}}
+@keyframes twinkle{to{transform:scale(.4);opacity:.3}}
+svg .armL,svg .armR{transform-origin:top}svg .armL{transform-origin:top right}svg .armR{transform-origin:top left}svg .legL,svg .legR{transform-origin:top}
+.eyeset,.brow{transition:transform .25s}.follow{transform:translate(var(--px,0px),var(--py,0px))}
+.talk{animation:talk .22s infinite alternate}.talking .head{animation:chat 1.1s ease-in-out infinite}
+.a-fly .bot{animation:fly 3.2s ease-in-out}.a-fly .legL,.a-fly .legR{transform:rotate(35deg)}
+.a-run .bot{animation:run 2.4s ease-in-out}.a-run .legL,.a-run .armR{animation:swing .2s infinite alternate}.a-run .legR,.a-run .armL{animation:swing .2s -.2s infinite alternate}
+.a-jump .bot{animation:jump .8s ease-in-out 2}.a-wave .armR{animation:wave .3s 6 alternate}
+.a-spin .bot{animation:spin 1.1s ease-in-out}.a-dance .bot{animation:dance .5s 4}.a-dance .armL,.a-dance .armR{animation:swing .25s 8 alternate}
+.a-stretch .bot{animation:stretch 1.6s}.a-look .pupil{animation:side 2s}.a-shake .head{animation:side .25s 4}
+.sleepy .bot{translate:0 14px}.sleepy .legL{transform:rotate(55deg)}.sleepy .legR{transform:rotate(-55deg)}
+@keyframes talk{from{transform:scaleY(.25)}}@keyframes chat{35%{transform:rotate(5deg)}70%{transform:rotate(-4deg)}}
+@keyframes fly{15%{transform:scale(1.1,.85)}35%{transform:translate(-38px,-42px) rotate(-12deg)}65%{transform:translate(38px,-55px) rotate(12deg)}90%{transform:translate(0,4px) scale(1.08,.9)}}
+@keyframes run{25%{transform:translate(-48px,-5px) rotate(-9deg)}65%{transform:translate(48px,-5px) rotate(9deg)}}
+@keyframes swing{from{transform:rotate(-35deg)}to{transform:rotate(35deg)}}@keyframes wave{from{transform:rotate(-100deg)}to{transform:rotate(-145deg)}}
+@keyframes jump{20%{transform:scale(1.14,.82)}55%{transform:translateY(-42px) scale(.9,1.12)}85%{transform:scale(1.1,.88)}}
+@keyframes spin{50%{transform:scaleX(-1) translateY(-18px)}}@keyframes dance{25%{transform:rotate(-11deg) translateX(-12px)}75%{transform:rotate(11deg) translateX(12px)}}
+@keyframes stretch{50%{transform:scale(.9,1.16)}}@keyframes side{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.conf{display:none}}
+</style></head><body><div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useRef,useEffect}=React, html=htm.bind(React.createElement);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const L={
+ greet:["Yay! You're here!","Oh! Someone needs help deciding!","Hello hello! What's the dilemma today?"],
+ typed:["Ooooh, interesting!","Wait, these are your options?","Hmm, that's a tough one!"],
+ add:["Another one?!","Oh, we're making this complicated!"],remove:["Okay, one less headache!"],
+ think:["Hmmmmmmm...","Wait, wait, wait...","Let me consult my tiny brain!","Uhhh... decisions, decisions...","My circuits are doing their best!"],
+ win:["WE HAVE A WINNER!","Ta-daaaa!","I have decided! Well, technically, I randomly selected it!","Don't blame me! You asked me to choose!"],
+ again:["Again?! Oh, I love this!","Round two! Let's go!"],
+ late:["Still thinking?","You're making MY job difficult!","Take your time. I suppose."],
+ blank:["I can't pick a blank!"],poke:["Hee hee! That tickles!","Boop! Hello!"]};
+const calmMode=()=>!!window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const synth=()=>window.AudioContext||window.webkitAudioContext;
+function babble(text){ /* squeaky cartoon gibberish, one chirp per couple of letters */
+  try{ac=ac||new (synth())();ac.resume();
+  const out=ac.createGain();out.connect(ac.destination);
+  const chars=text.toLowerCase().replace(/[^a-z!?,. ]/g,"").slice(0,90);let t=ac.currentTime+.05;
+  for(let i=0;i<chars.length;i+=2){const c=chars[i];
+    if(" ,.!?".includes(c)){t+=.07;continue}
+    const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter(),d="aeiou".includes(c)?.11:.075;
+    const hz=520+(c.charCodeAt(0)*47%330)+Math.random()*60+(/\?\s*$/.test(text)&&i>chars.length-8?220:0);
+    o.type="sawtooth";o.frequency.setValueAtTime(hz*.85,t);o.frequency.exponentialRampToValueAtTime(hz*1.2,t+d*.5);o.frequency.exponentialRampToValueAtTime(hz,t+d);
+    f.type="bandpass";f.Q.value=2;f.frequency.value={a:1100,e:1900,i:2400,o:850,u:700}[c]||1500;
+    g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.16,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(f);f.connect(g);g.connect(out);o.start(t);o.stop(t+d);t+=d+.012}
+  return{out,ms:(t-ac.currentTime)*1000}}catch(e){return null}
+}
+let ac,busy=0;
+function tone(f,d=.1,at=0,type="sine",v=.06){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;
+  o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.25,t+d);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}
+}
+function fx(notes,type,v){if(Date.now()<busy)return;let end=0;notes.forEach(([f,at,d])=>{tone(f,d,at,type,v);end=Math.max(end,at+d)});busy=Date.now()+end*1000}
+const SFX={takeoff:()=>fx([[260,0,.15],[390,.1,.15],[580,.2,.2]]),land:()=>fx([[170,0,.12]]),
+ steps:()=>fx([0,1,2,3,4,5,6,7].map(i=>[i%2?150:190,i*.25,.05]),"triangle",.04),
+ giggle:()=>fx([[880,0,.07],[1040,.09,.07],[930,.18,.07],[1180,.27,.09]]),
+ sparkle:()=>fx([[1570,0,.1],[2090,.08,.1],[2640,.16,.15]],"sine",.025),notify:()=>fx([[990,0,.06]],"sine",.03),pop:()=>tone(420,.1),click:()=>tone(700,.04,0,"triangle"),bubble:()=>tone(250+Math.random()*350,.07,0,"sine",.035),
+ win:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.3,i*.1));[1319,1568,2093].forEach((f,i)=>tone(f,.12,.55+i*.08,"triangle",.03))}};
+
+const FACE={ /* eye w, eye h, brow lift L, R, brow tilt, pupil x, y, mouth */
+ happy:[1,1,0,0,0,0,0,"M102 132 q18 16 36 0"],excited:[1.15,1.15,-6,-6,0,0,0,"M95 130 Q120 158 145 130 Z"],
+ confused:[1,1,-10,3,8,3,0,"M104 140 q8-9 16 0 t16 0"],thinking:[1,1,-5,-2,0,0,-7,"M110 137 h20"],
+ suspicious:[1,.4,6,6,-10,6,0,"M108 139 q12-3 24 0"],sleepy:[1,.45,2,2,-5,0,4,"M113 138 q7 7 14 0"],
+ shocked:[1.25,1.3,-11,-11,0,0,0,"M110 138 a10 11 0 1 0 20 0 a10 11 0 1 0-20 0"],sad:[1,.8,0,0,-16,0,5,"M106 144 q14-14 28 0"],
+ proud:[1,.65,-3,-3,6,0,-2,"M103 134 q20 14 36-4"],mischievous:[1,.7,-7,4,10,7,1,"M104 134 q18 16 34-2"]};
+function Robot({mood,act="",face,talking,refEl}){
+  const F=face||({idle:"happy",listening:"happy",celebrating:"excited"})[mood]||mood;
+  const [w,h,bl,br,tilt,px,py]=FACE[F];
+  const happy=mood==="excited"||mood==="celebrating";
+  const mouth=FACE[F][7];
+  return html`<svg ref=${refEl} class=${mood+" a-"+act+(talking?" talking":"")} viewBox="0 0 240 250" role="img" aria-label=${"Choosie the robot, "+mood}>
+  <ellipse cx="120" cy="244" rx="62" ry="6" fill="#3b2f5c" opacity=".12"/>
+  <g class="bot">
+   <g fill="none" stroke="#a892e8" stroke-width="13" stroke-linecap="round">
+    <path class="armL" d=${happy?"M72 180 L38 148":"M72 180 Q48 190 46 208"}/><path class="armR" d=${happy?"M168 180 L202 148":"M168 180 Q192 190 194 208"}/>
+    <path class="legL" d="M100 215 v20"/><path class="legR" d="M140 215 v20"/></g>
+   <rect x="68" y="158" width="104" height="66" rx="32" fill="#b9d8ee"/>
+   <path d="M120 204 c-24-14-8-30 0-16 c8-14 24 2 0 16" fill="#ffc4d8"/>
+   <g class="head">
+    <g class="ant"><path d="M120 52 V26" stroke="#a892e8" stroke-width="6"/><circle cx="120" cy="20" r="12" fill="#ffe591" stroke="#f0b95a" stroke-width="3"/></g>
+    <circle cx="40" cy="108" r="17" fill="#ffd0b0"/><circle cx="200" cy="108" r="17" fill="#ffd0b0"/>
+    <rect x="42" y="48" width="156" height="118" rx="56" fill="#cdbdf5"/>
+    <rect x="57" y="66" width="126" height="86" rx="40" fill="#fffaf0"/>
+    ${[92,148].map((x,i)=>html`<g key=${x}><g class="eyeset" style=${{transform:`scale(${w},${h})`}}><g class="eye"><ellipse cx=${x} cy="104" rx="17" ry="20" fill="#3b2f5c"/><g style=${{transform:`translate(${px}px,${py}px)`}}><g class=${F==="happy"?"follow":""}><g class="pupil"><circle cx=${x+5} cy="97" r="6" fill="#fff"/><circle cx=${x-5} cy="112" r="3" fill="#fff"/></g></g></g></g></g>
+      <path class="brow" d=${`M${x-12} 77 q12-5 24 0`} fill="none" stroke="#3b2f5c" stroke-width="4" stroke-linecap="round" style=${{transform:`translateY(${i?br:bl}px) rotate(${i?-tilt:tilt}deg)`}}/></g>`)}
+    <circle cx="72" cy="131" r="8" fill="#ffc4d8"/><circle cx="168" cy="131" r="8" fill="#ffc4d8"/>
+    ${talking?html`<ellipse class="talk" cx="120" cy="138" rx="12" ry="10" fill="#3b2f5c"/>`:html`<path d=${mouth} fill=${happy?"#3b2f5c":"none"} stroke="#3b2f5c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`}
+   </g>
+   ${mood==="sleepy"&&html`<text x="196" y="50" font-size="24" fill="#8b73d6">z z</text>`}
+  </g>
+  ${(act==="fly"||act==="run")&&[[20,200],[38,226],[205,215]].map(([x,y])=>html`<text class="spark" key=${"t"+x} x=${x} y=${y} font-size="20" fill="#a892e8">✦ ~</text>`)}
+  ${mood==="celebrating"&&[[20,50],[214,60],[30,190],[212,196],[178,14]].map(([x,y])=>html`<text class="spark" key=${x} x=${x} y=${y} font-size="26" fill="#f0a93c">✦</text>`)}
+  </svg>`;
+}
+
+function App(){
+  const nextId=useRef(3), timer=useRef(), inputs=useRef({});
+  const fresh=()=>[{id:nextId.current++,v:""},{id:nextId.current++,v:""}];
+  const [opts,setOpts]=useState([{id:1,v:""},{id:2,v:""}]);
+  const [phase,setPhase]=useState("form"), [mood,setMood]=useState("idle");
+  const [msg,setMsg]=useState(()=>pick(L.greet)), [shown,setShown]=useState("");
+  const [count,setCount]=useState(0), [error,setError]=useState(false), [sound,setSound]=useState(false);
+  const soundRef=useRef(false), newId=useRef(null);
+  const play=n=>{soundRef.current&&SFX[n]()};
+  const [voice,setVoice]=useState(false),[talking,setTalking]=useState(false),[act,setAct]=useState("wave"),[face,setFace]=useState(null),[head,setHead]=useState("");
+  const voiceRef=useRef(false),speech=useRef({id:0,on:false}),actT=useRef([]),botEl=useRef();
+  const hush=()=>{speech.current.id++;speech.current.on=false;clearTimeout(speech.current.t);speech.current.out?.disconnect();setTalking(false)};
+  const say=(kind,extra="",expr=null,polite=false)=>{
+    if(polite&&speech.current.on)return;
+    const text=pick(L[kind]);hush();setMsg(text);setFace(expr);
+    const id=speech.current.id,done=()=>{if(id!==speech.current.id)return;clearTimeout(speech.current.t);speech.current.on=false;setTalking(false);setFace(null)};
+    const start=()=>{if(id===speech.current.id){setTalking(true);play("notify")}};
+    speech.current.on=true;const full=text+" "+extra;
+    const b=voiceRef.current?babble(full):null;speech.current.out=b?.out;
+    start();speech.current.t=setTimeout(done,b?b.ms:600+full.length*55);
+  };
+  const perform=(name,ms=2400,after)=>{actT.current.forEach(clearTimeout);setAct(name);
+    if(name==="fly"){play("takeoff");actT.current=[setTimeout(()=>play("land"),2800)];ms=3200}else{actT.current=[];if(name==="run")play("steps")}
+    actT.current.push(setTimeout(()=>{setAct("");after&&after()},ms))};
+  const toggleVoice=()=>{voiceRef.current=!voice;setVoice(!voice);if(voice)hush();else{say("greet");perform("wave",1800)}};
+  const poke=()=>{play("giggle");say("poke","","mischievous");perform("jump",1600)};
+  useEffect(()=>{perform("wave",1800);
+    const move=e=>{const b=botEl.current;if(!b)return;const r=b.getBoundingClientRect(),c=(n)=>Math.max(-5,Math.min(5,n/60));
+      b.style.setProperty("--px",c(e.clientX-r.x-r.width/2)+"px");b.style.setProperty("--py",c(e.clientY-r.y-r.height/2)+"px")};
+    window.addEventListener("pointermove",move);
+    return()=>{window.removeEventListener("pointermove",move);actT.current.forEach(clearTimeout);hush()}},[]);
+  useEffect(()=>{if(phase!=="form"||mood!=="idle"||talking||act||calmMode())return;
+    const t=setTimeout(()=>{const a=pick(["fly","wave","look","stretch","spin","dance","face",""]);
+      if(a==="face"){setFace(pick(["suspicious","mischievous","proud","shocked"]));actT.current=[setTimeout(()=>setFace(null),1800)]}else if(a)perform(a)},6000+Math.random()*6000);
+    return()=>clearTimeout(t)},[phase,mood,talking,act]);
+  useEffect(()=>{if(phase!=="form")return;const t=setTimeout(()=>{say("late","","suspicious");if(!calmMode())perform("run")},14000);return()=>clearTimeout(t)},[phase,opts]);
+  useEffect(()=>()=>clearTimeout(timer.current),[]);
+  useEffect(()=>{if(newId.current){inputs.current[newId.current]?.focus();newId.current=null}},[opts]);
+  useEffect(()=>{if(phase!=="form"||mood==="sleepy")return;
+    const t=setTimeout(()=>{setMood("sleepy");setFace(null);setMsg("Wake me when you’re stuck...")},30000);return()=>clearTimeout(t)},[phase,mood,opts]);
+  const toggle=()=>{soundRef.current=!sound;setSound(!sound);play("pop")};
+  const add=()=>{if(opts.length>=10)return;play("pop");const id=nextId.current++;newId.current=id;setOpts([...opts,{id,v:""}]);setMood("listening");say("add","","shocked")};
+  const remove=id=>{if(opts.length<=2)return;play("click");setOpts(opts.filter(o=>o.id!==id));say("remove","","proud")};
+  const decide=()=>{
+    const list=opts.map(o=>o.v.trim());
+    if(list.some(v=>!v)){play("click");setError(true);setMood("confused");say("blank","","sad");perform("shake",1000);
+      inputs.current[opts[list.indexOf("")].id]?.focus();return}
+    clearTimeout(timer.current);play("click");setError(false);
+    const n=list.length, win=Math.floor(Math.random()*n);
+    const finish=()=>{setShown(list[win]);setPhase("result");setHead(pick(["THE UNIVERSE HAS DECIDED!","And the winner is...","Well, there you have it!"]));setMood("celebrating");say("win",list[win]);perform("run",2400,()=>{perform("jump",1600);play("sparkle")});setCount(c=>c+1);play("win");
+      timer.current=setTimeout(()=>setMood("excited"),4200)};
+    const again=phase==="result";actT.current.forEach(clearTimeout);setAct("");setPhase("spin");setMood("thinking");say(again?"again":"think","",again?"excited":null);
+    const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(calm){setShown("Picking...");timer.current=setTimeout(finish,600);return}
+    const total=Math.ceil(22/n)*n+win; let i=0;
+    const step=()=>{setShown(list[i%n]);play("bubble");
+      if(i===total){timer.current=setTimeout(finish,500);return}
+      if(i===Math.floor(total/2))say("think","",null,true);
+      const p=i/total;i++;timer.current=setTimeout(step,70+330*p*p*p)};
+    step();
+  };
+  const reset=()=>{clearTimeout(timer.current);play("click");setOpts(fresh());setPhase("form");setMood("idle");setError(false);say("greet");perform("wave",1800)};
+  return html`<div class="wrap">
+   ${["✦","♡","✿","★","○"].map((s,i)=>html`<span class="deco" aria-hidden="true" key=${s} style=${{left:(4+i*22)+"%",top:(i%2?78:14)+"%",animationDelay:-i+"s"}}>${s}</span>`)}
+   <header><span class="brand">CHOOSIE</span><span style=${{display:"flex",gap:8,flexWrap:"wrap",justifyContent:"flex-end"}}><button onClick=${toggleVoice} aria-pressed=${voice} disabled=${!synth()}>${!synth()?"Voice unavailable":voice?"🗣️ Voice on":"🤐 Voice off"}</button><button onClick=${toggle} aria-pressed=${sound}>${sound?"🔊 Sound on":"🔇 Sound off"}</button></span></header>
+   <main>
+    <section class="hero"><h1>Can’t decide?</h1><p class="sub">Leave it to me. I’ve got this!</p>
+     <p class="bubble">${msg}</p><div onClick=${poke} style=${{cursor:"pointer",paddingTop:40}}><${Robot} mood=${mood} act=${act} face=${face} talking=${talking} refEl=${botEl}/></div>
+     <button onClick=${poke}>Poke Choosie</button></section>
+    <section class="panel">
+     ${phase==="form"?html`<div>
+       ${opts.map((o,i)=>html`<div class="row" key=${o.id}>
+         <input ref=${el=>inputs.current[o.id]=el} value=${o.v} maxLength="60" aria-label=${"Choice "+(i+1)} aria-invalid=${error&&!o.v.trim()}
+          placeholder=${["Tea","Coffee","Take a nap","Pizza"][i]||"Another option"}
+          onFocus=${()=>{setMood("listening")}} onBlur=${()=>{setMood(m=>m==="listening"?"idle":m);if(o.v.trim()&&o.v!==inputs.current["said"+o.id]){inputs.current["said"+o.id]=o.v;say("typed","","thinking",true)}}}
+          onChange=${e=>{const v=e.target.value;setOpts(opts.map(x=>x.id===o.id?{...x,v}:x));setMood("listening")}}
+          onKeyDown=${e=>{if(e.key==="Enter"&&!e.nativeEvent.isComposing&&!e.repeat){e.preventDefault();decide()}}}/>
+         <button class="x" onClick=${()=>remove(o.id)} disabled=${opts.length<=2} aria-label=${"Remove choice "+(i+1)}>×</button></div>`)}
+       <button class="add" onClick=${add} disabled=${opts.length>=10}>${opts.length>=10?"10 is my limit!":"+ Add a choice"}</button>
+       ${error&&html`<p class="err" role="alert">Fill in or remove the empty choices.</p>`}
+       <button class="go" onClick=${decide}>MAKE THE DECISION!</button></div>`
+     :html`<div class="stage">
+       ${phase==="result"&&html`<h2>${head}</h2>`}
+       <div key=${phase} class=${"slot"+(phase==="result"?" win":"")} aria-hidden=${phase==="spin"}>${shown}</div>
+       ${phase==="result"&&html`<div class="btns"><button onClick=${decide} autoFocus>Again!</button><button style=${{background:"var(--pink)"}} onClick=${reset}>Start over</button></div>`}
+      </div>`}
+     <p class="sr" role="status" style=${{position:"absolute",width:1,height:1,overflow:"hidden",clipPath:"inset(50%)"}}>${phase==="result"?head+" "+shown:phase==="spin"?"Thinking...":""}</p>
+    </section>
+   </main>
+   <p class="count">Decisions made this session: ${count}</p>
+   ${mood==="celebrating"&&Array.from({length:36},(_,i)=>html`<i class="conf" aria-hidden="true" key=${i} style=${{left:(i*37%100)+"%",background:["#cdbdf5","#ffe591","#ffc4d8","#b9d8ee","#ffd0b0"][i%5],animationDelay:(i%9)*.08+"s"}}></i>`)}
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script></body></html>
